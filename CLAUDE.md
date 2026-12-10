@@ -10,7 +10,7 @@ silent-music clue and a final visual consequence. **Read docs/Playbook.md (style
 Default Kokoro (`voice.py`). Hindi/multilingual: Supertonic 3 via `"narrator": {"engine": "supertonic"}`; read .claude/skills/supertonic-voice/SKILL.md. Weights live in models/supertonic3 (tools/get_supertonic.py).
 
 ## Rules
-0a. For a single true-story / facts Short in Hindi, use the **ricks-style-hindi-script** skill (.claude/skills/ricks-style-hindi-script/SKILL.md) in place of the entertainment script skill; it also sets the everyday-Hindi rule for all Hindi scripts.
+0a. For a single true-story / facts Short in Hindi, use the **ricks-style-hindi-script** skill (.claude/skills/ricks-style-hindi-script/SKILL.md) in place of the entertainment script skill. All Hindi scripts are everyday **Hinglish, like explaining to a friend** (not shudh Hindi); English words in Latin are fine, `studio/hinglish.py` gives the Supertonic Hindi voice their pronunciation, and `film.json` `pronounce` fixes any word. Research: docs/RicksClips-Research-2026-12.md.
 0. FIRST, for every new film, run the **viral-animated-script** skill (.claude/skills/viral-animated-script/SKILL.md): research what is trending in animated
    entertainment on YouTube/TikTok/Reels, write episodes/<Title>/research.md, choose the hook, and write a retention-first script for the default narrator `af_nicole`.
 1. A title or topic from the user = finish the whole film (script, cast, storyboard, MP4, preview sheet, frame archive).

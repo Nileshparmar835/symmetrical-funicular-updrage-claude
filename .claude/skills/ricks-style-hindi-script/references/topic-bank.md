@@ -5,7 +5,7 @@ Every lead fits "a thing that looked silly, people laughed, it proved right". Dr
 | Lead | The odd thing (hook idea) | The proof moment | Check carefully |
 |---|---|---|---|
 | Odisha Police pigeons (already made: Police-Ke-Kabootar) | Police kept hundreds of pigeons | Cyclone and floods, all lines down | Done; sources in that episode's research.md |
-| Meghalaya living root bridges | Villagers grow bridges from tree roots and wait years | Bridges hold through monsoon floods, some very old | Age claims vary: use "सैकड़ों साल" only if a source gives it |
+| Meghalaya living root bridges (DONE: episodes/Bridge-Jo-Ugaya-Jata-Hai) | Villagers grow bridges from tree roots and wait years | Bridges hold through monsoon floods, some very old | Age claims vary: use "सैकड़ों साल" only if a source gives it |
 | Andaman tribes and the tsunami | Tribal elders ran uphill when the sea pulled back, outsiders had no warning | Many islanders survived | Be exact about which groups and what reports say; avoid overclaiming numbers |
 | Rajasthan johads (village ponds) revived rivers | Villagers dug small earth dams by hand while experts said it would not work | A dry river flowed again | Verify the specific river, place and timeline |
 | Jaipur Jantar Mantar | A king built giant stone instruments in a city of clocks | The sundial reads time to seconds | Verify the accuracy claim and the instrument name |

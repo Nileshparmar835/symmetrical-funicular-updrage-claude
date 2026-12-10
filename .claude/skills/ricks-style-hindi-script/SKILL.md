@@ -1,6 +1,6 @@
 ---
 name: ricks-style-hindi-script
-description: Write a one-video Hindi "true story with a twist" Short in the Ricks Clips format (flat 2D cartoon people in 3D sets, one fast storyteller, mocker proven wrong, last line is the reveal). Covers topic choice, fact checking, a measured beat-by-beat structure with word budgets, everyday Hindi, hook and title craft, and a script checker. Use before film.json is written for any single-episode true-story or facts Short for YouTube Shorts and Reels.
+description: Write a one-video Hindi/Hinglish "true story with a twist" Short in the Ricks Clips format (flat 2D cartoon people in 3D sets, one fast storyteller, mocker proven wrong, last line is the reveal). Covers topic choice, fact checking, a measured beat-by-beat structure with word budgets, everyday Hindi, hook and title craft, and a script checker. Use before film.json is written for any single-episode true-story or facts Short for YouTube Shorts and Reels.
 ---
 
 # Ricks-style Hindi script
@@ -8,6 +8,7 @@ description: Write a one-video Hindi "true story with a twist" Short in the Rick
 Goal: a 55 to 70 second Hindi Short that a stranger watches to the last word and then replays.
 Nobody can guarantee views. What we can do is remove the known reasons people swipe: a slow start, no open question, no turns, a flat ending, stiff language.
 
+Latest channel data and why it goes viral: `docs/RicksClips-Research-2026-12.md`.
 Read order: this file, then `references/format-research.md` (why each rule exists), `references/hindi-everyday.md` (word choices), `references/topic-bank.md` (story leads), `references/example-script.md` (a finished, annotated script). Fill `templates/script-template.md`, run `scripts/check_script.py`, then build `film.json` (section 8).
 
 ## 0. Rules that never bend
@@ -16,7 +17,7 @@ Read order: this file, then `references/format-research.md` (why each rule exist
 3. Dramatised parts (the mocker, quoted lines, small scenes) are allowed and must be labelled in the description: **"सच्ची घटना पर आधारित, नाट्य रूपांतरण"**. Never put invented words in the mouth of a named real person; use roles ("एक अफ़सर", "ट्रेनर").
 4. No dates or years in the narration, at most one real name, only if it is public and essential.
 5. No moral. The last line is the biggest reveal and nothing follows it.
-6. Everyday Hindi only (section 3). If you would not say a line to a friend over chai, rewrite it.
+6. Everyday Hinglish only (section 3): talk like you are explaining it to a friend. If you would not say a line to a friend over chai, rewrite it.
 
 ## 1. What the format is (measured)
 From the 15 newest Ricks Clips Shorts (about 167M views in total, 5 above 10M): length 56 to 78 s with a median of 64 s, roughly 200 to 280 English words, flat 2D cartoon people in lit 3D toon sets, one energetic narrator, captions of 1 to 2 words, music and sound effects ducked under the voice, a warm low sun against purple-blue shadows, a low wide camera that keeps gliding with few hard cuts.
@@ -33,13 +34,19 @@ Hindi runs slower per idea than English, so budget **150 to 190 Hindi words** fo
 Good veins: unusual government services, local or tribal knowledge outsiders mocked, old things kept on purpose, jugaad that beat costly technology, disasters where the "outdated" thing worked. See `references/topic-bank.md` for leads (every lead must be re-verified).
 Avoid: politics, religion, gossip, living private people, anything that needs a real villain, anything you cannot source.
 
-## 3. Everyday Hindi (equal in weight to structure)
-- Keep English words people already say: phone, police, message, radio, signal, army, mobile, tension, boss. Never force a Sanskritised word.
-- Sentences of 6 to 14 words, one idea each.
-- Use real spoken glue sparingly: देखो, अब सुनो, पता है क्या हुआ, बस, एकदम, सीधा, अरे.
-- Never talk to "दर्शकों" and never say "आज हम जानेंगे", "क्या आप जानते हैं", "like और subscribe".
-- Numbers as people say them: सात सौ, पचपन किलोमीटर.
-- The full swap list is in `references/hindi-everyday.md`; `scripts/check_script.py` flags heavy words.
+## 3. Everyday Hinglish (equal in weight to structure)
+Talk like you are explaining it to a friend ("यार, सुन..."), never like a newsreader. Not shudh Hindi.
+- **English words are welcome** when people really say them: phone, bridge, steel, boss, seriously, wait, simple, problem, monsoon.
+  Write them in Latin letters inside the Devanagari line: `यार, मेघालय में लोग bridge बनाते नहीं... उगाते हैं.`
+  Captions show them in English; `studio/hinglish.py` gives the voice the Indian pronunciation (bridge -> ब्रिज).
+- **Pronunciation must be clear.** Run `python tools/supertonic_lint.py film.json`: every English word it does not know is
+  printed with its guessed sound. If the guess is wrong, add `"pronounce": {"Cherrapunji": "चेरापूंजी"}` to film.json.
+  Read `output/VoiceReport.txt` ("voice read:" lines) and listen once.
+- Max about one English word in four. Hindi grammar, English nouns/adjectives. Never full English sentences.
+- Sentences of 6 to 14 words, one idea each. Spoken glue, sparingly: यार, देखो, अब सोचो, पता है क्या हुआ, बस, एकदम, सीधा, अरे.
+- Talk to "तुम" (the friend), never "दर्शकों"; never "आज हम जानेंगे", "क्या आप जानते हैं", "like और subscribe".
+- Numbers as people say them, in Devanagari words: पंद्रह साल, सात सौ (the voice has no number reader).
+- Swap list and examples: `references/hindi-everyday.md`; `scripts/check_script.py` flags heavy words.
 
 ## 4. The structure and word budget (Hindi, about 170 words, 62 s)
 | # | Beat | Time | Words | Job |
@@ -82,16 +89,18 @@ Reject: greetings, "आज की कहानी", questions to the viewer, any
 6. Build the film (section 8).
 
 ## 8. Build in this repo
-- Voice: one narrator for the film (energetic male M1, or a darker female F3). Give the mocker a different voice with the beat field `voice` and `speaker`. Speeds 0.95 to 1.05; slowness comes from `pause`.
+- Voice: one narrator for the film (energetic male M1, or a darker female F3). Give the mocker a different voice with the beat field `voice` (M5 works) and `speaker`. Speeds 0.95 to 1.05; slowness comes from `pause`.
 - Add `<breath>` before 2 or 3 reveals and one `<sigh>` on a sad turn. Run `python tools/supertonic_lint.py <film.json>`.
 - Music: light or comic start, `wonder` in the calm middle, `storm` or `dark` in the crisis, `none` just before the reveal, `triumph` or a single hit at the end. Optional `music.bed="thriller"` with `bedUntil`.
 - SFX via `sfx:[{"name":"knock","at":0.5}]`; extras `riser`, `braam`, `sting`.
 - Look: warm `dusk` or `warm` places, low glide, `target` 1.4 to 1.7 s per shot, `nums` for the one big number, `insert` shots for the strange object.
-- New objects go in `studio/stage/kit/props.js` (see `pigeon` and `coop`).
+- New objects go in `studio/stage/kit/props.js` (see `pigeon`, `coop`, `river`, `rootbridge`, `steelbridge`). For big props give `frame` (size the insert camera should fit) and `frameAt` [x,y,z] so inserts aim at the right spot.
+- Keep characters out of the insert line of sight (stand them at x about ±1.0), or override one cut: `"shots": {"1": {"cam": {"preset": "insert", "focus": "sb", "az": -35}}}` (cut index counts from 0).
+- Finished example in this style: `episodes/Bridge-Jo-Ugaya-Jata-Hai/` (Hinglish, mocker voice, three bridge stages).
 - Pipeline: `make_video.py <film.json>` (look at `output/Storyboard.jpg`), `--steps sound`, `render.py --full --budget 255` repeated until `remaining 0`, then `--steps finish`.
 
 ## 9. Score before you hand over (0 to 2 each, aim 16 of 20)
-1. First line makes a question.  2. A number in the first 12 seconds.  3. A concrete small object.  4. A mocker with his own line.  5. A calm hero.  6. Three escalations, each bigger.  7. "देखो" with an everyday comparison.  8. The mocker is proven wrong on screen.  9. Last line is the biggest reveal, nothing after.  10. Every line passes the "say it to a friend" test.
+1. First line makes a question.  2. A number in the first 12 seconds.  3. A concrete small object.  4. A mocker with his own line.  5. A calm hero.  6. Three escalations, each bigger.  7. "देखो" with an everyday comparison.  8. The mocker is proven wrong on screen.  9. Last line is the biggest reveal, nothing after.  10. Every line passes the "say it to a friend" test, and every English word is pronounced right (lint + VoiceReport).
 Also confirm: two sources per claim, dramatised parts labelled, no dates, runtime 55 to 70 s.
 
 ## 10. Publishing pack

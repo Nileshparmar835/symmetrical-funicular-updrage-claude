@@ -40,3 +40,6 @@ Retrieved 2026-12-09. Numbers are third-party tallies, not official, and change 
 - https://explainx.ai/blog/claude-animated-shorts-remotion-threejs-agent-skill-github-trending-guide-2026
 - https://www.viewstats.com/@ricksclips3000/videos
 - https://vidiq.com/youtube-stats/channel/@ricksclips3000/about/
+
+## Update 10 Dec 2026
+See docs/RicksClips-Research-2026-12.md: 48-upload sample, median 57 s, the 7 Oct format switch, top titles (36M, 33M, 19M), and the December slowdown that makes a Hinglish version timely.

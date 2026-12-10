@@ -9,7 +9,7 @@ Run viral-animated-script first for topic/hook/structure, then use this skill to
 ## How the model reads text (verified in the official code and by measurement)
 - It reads raw Unicode characters wrapped as `<hi>...</hi>`. No phonemizer, no dictionary: **what you spell is what it says.** Spell like you speak.
 - No number normalizer for Hindi: digits (`500`) are a gamble. **Always write numbers as Hindi words** (पाँच सौ, दो हज़ार छब्बीस).
-- English words: write them in **Devanagari** (ऑफिस, कॉल, प्रमोशन, पौधा), not Latin, so they get Hindi sounds. Keep Hinglish natural: Hindi grammar, English nouns in Devanagari.
+- English words: write them in **Latin** inside the Hindi line (`मेरा phone गिरा`). `studio/hinglish.py` converts them to Devanagari before the model reads them (Indian pronunciation, ~300-word dictionary; unknown words are guessed and listed by the lint; fix with film.json `pronounce`). Devanagari spelling (फ़ोन) still works too.
 - Only `. ! ?` (and `...`) end a sentence. **The danda `।` is not one**: it blocks sentence chunking and the engine appends a stray ".". Write "." (the engine and `tools/supertonic_lint.py --fix` convert it).
 - Dashes, quotes, brackets and slashes are stripped to spaces/commas, emojis are deleted.
 - Text over 300 characters is chunked at sentence ends with a 0.28 s gap, so keep each beat to one thought under ~120 characters.

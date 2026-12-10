@@ -2,6 +2,7 @@
 """Check a Ricks-style Hindi script.
 Usage: python check_script.py <script.txt | film.json>
 .txt: one beat (or line) per paragraph/line. film.json: reads beats[].spoken.
+English words in Latin are allowed (Hinglish); more than 1 in 4 words is flagged.
 Prints errors (must fix) and warnings (fix or justify). Exit code 1 if any error."""
 import json, re, sys
 from pathlib import Path
@@ -44,6 +45,8 @@ def main(path):
         if re.search(r'\d', l) and not re.search(r'11:11|\d+ ?(%|km)', l): warns.append(f'line {i}: digits in narration; write numbers as words')
         if '।' in l: warns.append(f'line {i}: danda used; use "." instead')
     text = ' '.join(lines)
+    eng = sum(1 for l in lines for w in words(l) if re.fullmatch(r"[A-Za-z'\-]+", w))
+    if eng > allw / 4: warns.append(f'{eng} of {allw} words are English; keep Hindi grammar and about one English word in four')
     if 'देखो' not in text: warns.append('no "देखो..." explanation beat found')
     if '?' not in text: warns.append('no question or quoted mocker line found')
     last = lines[-1]

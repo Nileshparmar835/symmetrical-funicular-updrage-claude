@@ -474,7 +474,7 @@
     }
    ],
    "shots": {
-    "1": {
+    "0": {
      "cam": {
       "preset": "wide",
       "focus": [
@@ -656,7 +656,18 @@
      "name": "sparkle",
      "at": 3.0
     }
-   ]
+   ],
+   "shots": {
+    "1": {
+     "cam": {
+      "preset": "insert",
+      "focus": "sb",
+      "az": -35,
+      "move": "orbit",
+      "sign": 1
+     }
+    }
+   }
   },
   {
    "id": "jab2",
@@ -841,7 +852,18 @@
      "name": "thud",
      "at": 2.6
     }
-   ]
+   ],
+   "shots": {
+    "1": {
+     "cam": {
+      "preset": "insert",
+      "focus": "sb",
+      "az": -35,
+      "move": "orbit",
+      "sign": 1
+     }
+    }
+   }
   },
   {
    "id": "payoff",

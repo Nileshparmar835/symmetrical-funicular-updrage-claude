@@ -1,4 +1,4 @@
-# Everyday Hindi for scripts
+# Everyday Hinglish for scripts
 
 ## Principle
 Write the way people talk at home, not the way a newsreader or textbook talks. Use the word your friend would use. Keep English words that Hindi speakers already say.
@@ -43,3 +43,16 @@ phone, police, message, radio, signal, army, mobile, tension, boss, network, bat
 
 ## Never write
 "दर्शकों", "आज हम जानेंगे", "क्या आप जानते हैं", "आइए जानते हैं", "इस कहानी से हमें सीख मिलती है", "like और subscribe".
+
+## Hinglish, dost-wali language (v2)
+Same spoken Hindi, plus the English words people actually use, written in Latin so captions read naturally.
+| Stiff | Dost-wali |
+|---|---|
+| उसने प्रतीक्षा की | उसने wait किया |
+| ये अत्यंत मज़बूत है | ये एकदम strong है |
+| वास्तव में | सच में / seriously |
+| समस्या | problem |
+| सरल | simple |
+| पुल | bridge (पुल is fine too; pick what the friend would say) |
+Good lines: `यार, सोचो.` / `Boss, मैं ये पंद्रह दिन में कर दूँ!` / `देखो, बारिश में cycle की chain पे जंग लग जाती है ना?`
+Bad: full English sentences, English words nobody uses at home (utilize, commence), Latin digits.

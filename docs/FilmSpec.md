@@ -10,6 +10,7 @@ The working example is `episodes/The-Porch-Light/film.json`.
 | `title` | on the cast sheet, storyboard, file name |
 | `narrator` | `{voice: "am_michael", name, lang, pace}`; `lang` is `en-us` (default) or `hi` (Hindi: voices hf_alpha, hf_beta female / hm_omega, hm_psi male; default hf_alpha; `pace` defaults to 0.8 for Hindi so cuts stay 1.0-1.6 s); voices: any Kokoro voice, or a blend like `"am_michael:0.7,am_puck:0.3"` |
 | `music` | `{key: 57 (MIDI root), start: "mystery"}` |
+| `pronounce` | Supertonic Hindi only: `{"English word": "Devanagari"}` overrides for Latin words in `spoken` (see studio/hinglish.py) |
 | `accent` | caption words drawn in yellow (digits and ALL-CAPS are automatic) |
 | `cast` | id -> character (below) |
 | `places` | id -> place (below) |
@@ -26,7 +27,7 @@ The working example is `episodes/The-Porch-Light/film.json`.
 - indoor kinds: `bedroom kitchen livingroom hallway bathroom classroom office attic shop` (each has default furniture; `props` replaces it, `extra` adds)
 - outdoor kinds: `street park roof yard busstop woods`
 - `time`: `night day dusk dawn storm dark warm cold` (sets sky, window art, light colour)
-- prop entry: `{p, x, y, z, ry, s, color, color2, text, id, ...}`; floor props use z in -1.5..2, wall props (window clock mirror frame poster board door sticky) default to the back wall z=-1.78. `id` lets shots aim at it (`insert`) or hide/show it.
+- prop entry: `{p, x, y, z, ry, s, color, color2, text, id, ...}`; floor props use z in -1.5..2, wall props (window clock mirror frame poster board door sticky) default to the back wall z=-1.78. `id` lets shots aim at it (`insert`) or hide/show it; `frame` (metres) and `frameAt` [x,y,z] set how an insert frames a big prop.
 - props: bed table chair sofa lamp shelf wardrobe door window clock tv fridge counter toaster kettle mirror frame poster plant rug box suitcase desk monitor laptop board trunk phone book cup key letter balloon ball backpack cake gift candle lantern radio teddy camera stairs bench streetlamp tree bush house car fence mailbox busstop hydrant swing stool bathtub sink ceilinglight sticky glow
 - Portrait frame is narrow: the camera sees about 1.3 m across at medium distance, so keep two characters about 1 m apart.
 
@@ -47,7 +48,7 @@ Effects and overlays
 - `light` (a time name), `exp`, `warm`, `vig`, `clock:[h,m]`, `wind`.
 - `flash: true` (white pop), `whip: true`, `reveal: true` (last cut punches in with flash, zoom and shake), `lines: true`.
 - `card: "TEXT|SECOND LINE"` (full-screen title card, with `cardBg cardColor cardSize`), `pill: "9:41 PM"`, `nums: {id: "1"}` (floating number over a head, persists until null).
-- `world: [{type:"item", id, show:false, chunk:2}, {type:"torch", by:id, aim:[x,y,z]}]` per-cut prop control. `shots: {"2": {...}}` overrides any field of generated cut 2 (same shape as output/stage.json shots).
+- `world: [{type:"item", id, show:false, chunk:2}, {type:"torch", by:id, aim:[x,y,z]}]` per-cut prop control. `shots: {"2": {...}}` overrides any field of this beat's cut number 2 counted from 0 (so "0" is the first cut of the beat) (same shape as output/stage.json shots).
 
 Sound
 - `music`: `mystery comic suspicion relief storm chase warm sad wonder tick dark triumph none` (continues until changed). `clue: true` mutes music through that line and plays a heartbeat. `sfx: ["heartbeat", {name:"knock", word:"knocked"}, {name:"click", at:0.5}]`.
