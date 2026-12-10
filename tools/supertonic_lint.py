@@ -5,14 +5,17 @@ Errors stop the render; warnings are expression advice. --fix converts danda to 
 """
 import argparse, json, re, sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'studio'))
+from hinglish import unknown_words
 TAGS = {'laugh', 'breath', 'sigh'}  # documented tags; others exist (10 total) but are unlisted, test by ear before using
 def words(t): return re.sub(r'<[a-z_]+>', '', t).split()
 def lint(film):
-    errs, warns = [], []; beats = film['beats']; n = len(beats)
+    errs, warns = [], []; beats = film['beats']; n = len(beats); pron = film.get('pronounce', {})
     for i, b in enumerate(beats):
         t = b['spoken']; where = f"beat {i + 1} ({b['id']})"; w = words(t); tags = re.findall(r'<([a-z_]+)>', t)
         if re.search(r'\d', t): errs.append(f'{where}: digits found. The model has no number normalizer; spell numbers in Hindi words (पाँच सौ, दो हज़ार छब्बीस).')
-        if film.get('narrator', {}).get('lang', 'hi').startswith('hi') and re.search(r'[A-Za-z]{2,}', re.sub(r'<[a-z_]+>', '', t)): errs.append(f'{where}: Latin words found. Write English words in Devanagari (ऑफिस, कॉल, प्रमोशन) so they are read with Hindi sounds.')
+        if film.get('narrator', {}).get('lang', 'hi').startswith('hi'):
+            for wd, g in unknown_words(t, pron): warns.append(f'{where}: "{wd}" is not in the Hinglish dictionary; the voice will guess "{g}". Add "pronounce": {{"{wd}": "<Devanagari>"}} to film.json if that is wrong.')
         if '।' in t or '॥' in t: warns.append(f'{where}: danda is not a sentence end for the model; use "." (--fix does it).')
         if not re.search(r'[.!?…]$', re.sub(r'<[a-z_]+>\s*$', '', t.strip()).strip()): warns.append(f'{where}: no final . ! ? ... (the engine appends "." for you).')
         if len(t) > 300: errs.append(f'{where}: {len(t)} chars, over the 300-char chunk; split at a breath.')

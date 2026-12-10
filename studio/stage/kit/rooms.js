@@ -56,7 +56,7 @@ export function buildPlace(name, def = {}) {
   const place = (o) => {
     const b = PROPS[o.p]; if (!b) throw new Error(`unknown prop "${o.p}" in place ${name}`);
     const g = group(s, o.x || 0, o.y || 0, o.z || 0); g.rotation.y = o.ry || 0; if (o.s) g.scale.setScalar(o.s);
-    b(g, o, S); if (o.id) { S.items[o.id] = g; g.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(g); S.centers[o.id] = bb.getCenter(V()); S.sizes[o.id] = Math.max(...bb.getSize(V()).toArray()); } return g;
+    b(g, o, S); if (o.id) { S.items[o.id] = g; g.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(g); S.centers[o.id] = bb.getCenter(V()); S.sizes[o.id] = Math.max(...bb.getSize(V()).toArray()); if (o.frameAt) S.centers[o.id] = V(...o.frameAt); if (o.frame) S.sizes[o.id] = o.frame; } return g;
   };
   if (outdoor) {
     const ground = def.ground || base.ground; s.fog = time === 'day' ? new THREE.Fog(M[5], 12, 30) : new THREE.Fog(M[5], 7, 19);

@@ -1,14 +1,14 @@
 """Script/SRT, encode and QA for a studio film.  python finish.py film.json [--script-only]  (run inside the film folder)"""
-import json, math, subprocess as sp, sys, wave, zipfile
+import json, math, subprocess as sp, sys, unicodedata, wave, zipfile
 from pathlib import Path
 import numpy as np
-film = json.loads(Path(sys.argv[1]).read_text()); out = Path('output'); name = film['title']
+film = json.loads(Path(sys.argv[1]).read_text(encoding='utf-8')); out = Path('output'); name = film['title']
 D = json.loads((out / 'stage.json').read_text()); beats = json.loads((out / 'beats.json').read_text()); T = D['live'][-1]
 def fmt(s):
     ms = round(s * 1000); return f'{ms // 3600000:02}:{ms // 60000 % 60:02}:{ms // 1000 % 60:02},{ms % 1000:03}'
 G = D['groups']
 (out / 'Film.srt').write_text(''.join(f'{j + 1}\n{fmt(a)} --> {fmt(min(b + .13, G[j + 1][0] - .001 if j + 1 < len(G) else T))}\n{w}\n\n' for j, (a, b, w) in enumerate(G)), encoding='utf8')
-(out / 'Script.md').write_text('# ' + name + f'\n\nNarrator: Kokoro {film.get("narrator", {}).get("voice", "am_michael")}. Running time {T:.2f} s.\n\n' + ''.join(f"**{b['start']:05.2f}s**  _{b['delivery']}, speed {b['speed']}_  {b['text']}\n\n" for b in beats) + '## Shot order\n\n' + ''.join(f"{j + 1}. {D['cuts'][j]:.2f}s  {s['name']}\n" for j, s in enumerate(D['shots'])), encoding='utf8')
+(out / 'Script.md').write_text('# ' + name + f'\n\nNarrator: {film.get("narrator", {}).get("engine", "kokoro").title()} {film.get("narrator", {}).get("voice", "am_michael")}. Running time {T:.2f} s.\n\n' + ''.join(f"**{b['start']:05.2f}s**  _{b['delivery']}, speed {b['speed']}_  {b['text']}\n\n" for b in beats) + '## Shot order\n\n' + ''.join(f"{j + 1}. {D['cuts'][j]:.2f}s  {s['name']}\n" for j, s in enumerate(D['shots'])), encoding='utf8')
 print('script and captions written')
 if '--script-only' in sys.argv: sys.exit()
 n = math.ceil(T * 30); frames = [Path(f'output/frames/{i:05d}.jpg') for i in range(n)]
@@ -18,7 +18,8 @@ mp4 = out / 'Film.mp4'
 sp.run(['ffmpeg', '-v', 'error', '-y', '-framerate', '30', '-i', 'output/frames/%05d.jpg', '-i', 'output/mix.wav', '-frames:v', str(n),
         '-vf', 'scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p', '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
         '-c:v', 'libx264', '-preset', 'medium', '-tune', 'film', '-crf', '23', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', str(mp4)], check=True)
-safe = film.get('file') or ''.join(c for c in name if c.isalnum() or c in ' ._-').strip()
+# keep Devanagari vowel signs (category M): isalnum() alone dropped them and broke Hindi file names
+safe = film.get('file') or ''.join(c for c in name if unicodedata.category(c)[0] in 'LMN' or c in ' ._-').strip()
 sp.run(['cp', str(mp4), str(out / f'{safe}.mp4')], check=True)
 with zipfile.ZipFile('Demo-Frames.zip', 'w', zipfile.ZIP_STORED) as z:
     for i, f in enumerate(frames): z.write(f, f'demo-frames/{i:05d}.jpg')

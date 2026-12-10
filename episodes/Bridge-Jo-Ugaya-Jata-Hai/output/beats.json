@@ -1,0 +1,146 @@
+[
+  {
+    "id": "hook",
+    "start": 0.0,
+    "speech_end": 2.6883,
+    "text": "यार, मेघालय में लोग bridge बनाते नहीं... उगाते हैं.",
+    "delivery": "hook",
+    "speed": 1.1,
+    "pause": 0.16
+  },
+  {
+    "id": "setup",
+    "start": 2.8483,
+    "speech_end": 7.26662,
+    "text": "पेड़ की जड़ें पकड़ो, नदी के ऊपर खींचो... और फिर wait करो. पंद्रह साल.",
+    "delivery": "story",
+    "speed": 1.05,
+    "pause": 0.24
+  },
+  {
+    "id": "bamboo",
+    "start": 7.50662,
+    "speech_end": 11.12501,
+    "text": "जड़ों को रास्ता दिखाने के लिए, बस बाँस का एक पतला सा ढाँचा.",
+    "delivery": "setup",
+    "speed": 1.0,
+    "pause": 0.36
+  },
+  {
+    "id": "laugh",
+    "start": 11.48501,
+    "speech_end": 14.40773,
+    "text": "ये देखकर, शहर से आया एक contractor ज़ोर से हँस पड़ा.",
+    "delivery": "rush",
+    "speed": 1.15,
+    "pause": 0.18
+  },
+  {
+    "id": "jab1",
+    "start": 14.58773,
+    "speech_end": 18.28039,
+    "text": "पंद्रह साल? Boss, मैं steel का bridge पंद्रह दिन में बना दूँ!",
+    "delivery": "confess",
+    "speed": 1.02,
+    "pause": 0.5
+  },
+  {
+    "id": "calm",
+    "start": 18.78039,
+    "speech_end": 21.83732,
+    "text": "दादी ने कुछ नहीं कहा. बस, एक जड़ और बाँध दी.",
+    "delivery": "hold",
+    "speed": 0.98,
+    "pause": 0.55
+  },
+  {
+    "id": "built",
+    "start": 22.38732,
+    "speech_end": 26.26732,
+    "text": "और contractor ने सच में बना भी दिया. चमचमाता steel का bridge.",
+    "delivery": "story",
+    "speed": 1.05,
+    "pause": 0.24
+  },
+  {
+    "id": "jab2",
+    "start": 26.50732,
+    "speech_end": 30.66687,
+    "text": "दादी, आपका bridge... मेरे पोते की शादी तक तो बन जाएगा ना?",
+    "delivery": "build",
+    "speed": 1.05,
+    "pause": 0.24
+  },
+  {
+    "id": "years",
+    "start": 30.90687,
+    "speech_end": 34.88204,
+    "text": "पर दादी हर साल जड़ें बाँधती रही. एक साल, पाँच साल, दस साल.",
+    "delivery": "build",
+    "speed": 1.04,
+    "pause": 0.24
+  },
+  {
+    "id": "dekho",
+    "start": 35.12204,
+    "speech_end": 38.72741,
+    "text": "देखो, बारिश में तुम्हारी cycle की chain पे जंग लग जाती है ना?",
+    "delivery": "story",
+    "speed": 1.05,
+    "pause": 0.24
+  },
+  {
+    "id": "clue",
+    "start": 38.96741,
+    "speech_end": 43.55791,
+    "text": "अब सोचो. ये दुनिया की सबसे ज़्यादा बारिश वाली जगहों में से एक है.",
+    "delivery": "reveal",
+    "speed": 0.97,
+    "pause": 0.4
+  },
+  {
+    "id": "storm",
+    "start": 43.95791,
+    "speech_end": 47.28431,
+    "text": "फिर आया monsoon. पानी, पानी... और बस पानी.",
+    "delivery": "reveal",
+    "speed": 0.97,
+    "pause": 0.4
+  },
+  {
+    "id": "fail",
+    "start": 47.68431,
+    "speech_end": 51.63376,
+    "text": "Steel पे जंग. Bolt ढीले. और bridge बीच से झुक गया.",
+    "delivery": "hit",
+    "speed": 0.95,
+    "pause": 0.55
+  },
+  {
+    "id": "payoff",
+    "start": 52.18376,
+    "speech_end": 58.09782,
+    "text": "<breath> उस दिन नदी पार करने के लिए... वो contractor भी, दादी के bridge पे ही चला.",
+    "delivery": "whisper",
+    "speed": 0.95,
+    "pause": 0.45
+  },
+  {
+    "id": "alive",
+    "start": 58.54782,
+    "speech_end": 60.55624,
+    "text": "क्योंकि ये bridge... ज़िंदा है.",
+    "delivery": "hit",
+    "speed": 0.95,
+    "pause": 0.5
+  },
+  {
+    "id": "end",
+    "start": 61.05624,
+    "speech_end": 66.04959,
+    "text": "जितने ज़्यादा लोग इस पर चलते हैं... ये उतना ही strong होता जाता है.",
+    "delivery": "final",
+    "speed": 0.95,
+    "pause": 1.9
+  }
+]

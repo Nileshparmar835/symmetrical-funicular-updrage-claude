@@ -1,0 +1,213 @@
+[
+{
+"kind": "whoosh",
+"t": 0.1
+},
+{
+"t": 1.352,
+"kind": "cut",
+"energy": 2
+},
+{
+"t": 2.047,
+"kind": "cut",
+"energy": 2
+},
+{
+"kind": "sparkle",
+"t": 2.2
+},
+{
+"t": 3.098,
+"kind": "num"
+},
+{
+"t": 4.115,
+"kind": "cut",
+"energy": 2
+},
+{
+"t": 5.365,
+"kind": "cut",
+"energy": 2
+},
+{
+"t": 6.46,
+"kind": "cut",
+"energy": 2
+},
+{
+"kind": "click",
+"t": 8.907
+},
+{
+"t": 11.485,
+"kind": "whoosh"
+},
+{
+"t": 11.989,
+"kind": "cut",
+"energy": 3
+},
+{
+"kind": "clap",
+"t": 13.285
+},
+{
+"t": 13.34,
+"kind": "cut",
+"energy": 3
+},
+{
+"t": 15.242,
+"kind": "cut",
+"energy": 2
+},
+{
+"t": 16.772,
+"kind": "cut",
+"energy": 2
+},
+{
+"t": 23.596,
+"kind": "cut",
+"energy": 2
+},
+{
+"t": 24.686,
+"kind": "cut",
+"energy": 2
+},
+{
+"kind": "ding",
+"t": 24.987
+},
+{
+"kind": "sparkle",
+"t": 25.387
+},
+{
+"t": 27.883,
+"kind": "cut",
+"energy": 3
+},
+{
+"t": 28.825,
+"kind": "cut",
+"energy": 3
+},
+{
+"kind": "clap",
+"t": 29.307
+},
+{
+"t": 29.884,
+"kind": "cut",
+"energy": 3
+},
+{
+"t": 32.728,
+"kind": "cut",
+"energy": 2
+},
+{
+"kind": "tick",
+"t": 33.107
+},
+{
+"t": 33.603,
+"kind": "cut",
+"energy": 2
+},
+{
+"kind": "tick",
+"t": 33.907
+},
+{
+"kind": "tick",
+"t": 34.707
+},
+{
+"kind": "heartbeat",
+"t": 38.967
+},
+{
+"kind": "rain",
+"t": 43.958
+},
+{
+"kind": "rumble",
+"t": 44.258
+},
+{
+"t": 45.21,
+"kind": "cut",
+"energy": 2
+},
+{
+"kind": "boom",
+"t": 45.858,
+"a": 0.14
+},
+{
+"t": 46.241,
+"kind": "cut",
+"energy": 2
+},
+{
+"kind": "creak",
+"t": 48.184
+},
+{
+"t": 48.72,
+"kind": "cut",
+"energy": 3
+},
+{
+"kind": "creak",
+"t": 49.284
+},
+{
+"t": 49.539,
+"kind": "cut",
+"energy": 3
+},
+{
+"kind": "thud",
+"t": 50.284
+},
+{
+"t": 50.611,
+"kind": "cut",
+"energy": 3
+},
+{
+"kind": "step",
+"t": 54.684
+},
+{
+"kind": "step",
+"t": 55.184
+},
+{
+"kind": "whoosh",
+"t": 61.356
+},
+{
+"kind": "boom",
+"t": 64.256,
+"a": 0.12
+},
+{
+"t": 65.458,
+"kind": "hit"
+},
+{
+"t": 65.488,
+"kind": "flash"
+},
+{
+"kind": "chime",
+"t": 65.656
+}
+]

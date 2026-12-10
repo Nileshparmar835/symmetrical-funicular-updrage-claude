@@ -1,0 +1,968 @@
+{
+ "title": "ये लोग bridge बनाते नहीं, उगाते हैं",
+ "file": "Bridge-Jo-Ugaya-Jata-Hai",
+ "narrator": {
+  "engine": "supertonic",
+  "lang": "hi",
+  "voice": "M1",
+  "steps": 12,
+  "name": "कथावाचक"
+ },
+ "music": {
+  "key": 57,
+  "start": "comic",
+  "gain": 1.2,
+  "fxGain": 1.2,
+  "duck": 0.45
+ },
+ "accent": [
+  "bridge",
+  "steel",
+  "पंद्रह",
+  "जंग",
+  "ज़िंदा",
+  "strong"
+ ],
+ "pronounce": {},
+ "cast": {
+  "dadi": {
+   "name": "दादी",
+   "role": "जड़ों से bridge उगाने वाली",
+   "coat": "#b0413e",
+   "accent": "#f0c060",
+   "hair": "#e8e4dc",
+   "hairStyle": "bun",
+   "pattern": "scarf",
+   "elder": true,
+   "size": 0.95
+  },
+  "contractor": {
+   "name": "Contractor",
+   "role": "शहर से आया, मज़ाक उड़ाने वाला",
+   "coat": "#3e6fb0",
+   "accent": "#f2c230",
+   "hair": "#1d1a18",
+   "hairStyle": "neat",
+   "pattern": "suit",
+   "glasses": true,
+   "size": 1.08
+  }
+ },
+ "places": {
+  "young": {
+   "kind": "woods",
+   "time": "dusk",
+   "ground": "#5f6b4c",
+   "props": [
+    {
+     "p": "river",
+     "x": 0,
+     "z": -3.6,
+     "len": 7.5
+    },
+    {
+     "p": "rootbridge",
+     "x": 0,
+     "z": -1.6,
+     "grow": 0.2,
+     "scaffold": true,
+     "id": "rb",
+     "frame": 1.15,
+     "frameAt": [
+      0.25,
+      0.6,
+      -1.6
+     ]
+    },
+    {
+     "p": "tree",
+     "x": -3.2,
+     "z": -2.6,
+     "color": "#4f8a5a",
+     "color2": "#3f7a55"
+    },
+    {
+     "p": "tree",
+     "x": 3.4,
+     "z": -3.0,
+     "color": "#4f8a5a",
+     "color2": "#3f7a55"
+    },
+    {
+     "p": "tree",
+     "x": -4.6,
+     "z": -5.5
+    },
+    {
+     "p": "tree",
+     "x": 4.8,
+     "z": -6.0
+    },
+    {
+     "p": "bush",
+     "x": -2.2,
+     "z": -0.9
+    },
+    {
+     "p": "bush",
+     "x": 2.4,
+     "z": -1.0
+    }
+   ]
+  },
+  "steel": {
+   "kind": "woods",
+   "time": "day",
+   "ground": "#5f6b4c",
+   "props": [
+    {
+     "p": "river",
+     "x": 0,
+     "z": -3.6,
+     "len": 7.5
+    },
+    {
+     "p": "steelbridge",
+     "x": 0,
+     "z": -1.6,
+     "id": "sb",
+     "sign": "NEW BRIDGE",
+     "frame": 1.15,
+     "frameAt": [
+      0.25,
+      0.75,
+      -1.6
+     ]
+    },
+    {
+     "p": "tree",
+     "x": -3.2,
+     "z": -2.6,
+     "color": "#4f8a5a",
+     "color2": "#3f7a55"
+    },
+    {
+     "p": "tree",
+     "x": 3.4,
+     "z": -3.0,
+     "color": "#4f8a5a",
+     "color2": "#3f7a55"
+    },
+    {
+     "p": "tree",
+     "x": -4.6,
+     "z": -5.5
+    },
+    {
+     "p": "tree",
+     "x": 4.8,
+     "z": -6.0
+    },
+    {
+     "p": "bush",
+     "x": -2.2,
+     "z": -0.9
+    },
+    {
+     "p": "bush",
+     "x": 2.4,
+     "z": -1.0
+    }
+   ]
+  },
+  "years": {
+   "kind": "woods",
+   "time": "warm",
+   "ground": "#5f6b4c",
+   "props": [
+    {
+     "p": "river",
+     "x": 0,
+     "z": -3.6,
+     "len": 7.5
+    },
+    {
+     "p": "rootbridge",
+     "x": 0,
+     "z": -1.6,
+     "grow": 0.6,
+     "scaffold": true,
+     "id": "rb",
+     "frame": 1.15,
+     "frameAt": [
+      0.25,
+      0.75,
+      -1.6
+     ]
+    },
+    {
+     "p": "tree",
+     "x": -3.2,
+     "z": -2.6,
+     "color": "#4f8a5a",
+     "color2": "#3f7a55"
+    },
+    {
+     "p": "tree",
+     "x": 3.4,
+     "z": -3.0,
+     "color": "#4f8a5a",
+     "color2": "#3f7a55"
+    },
+    {
+     "p": "tree",
+     "x": -4.6,
+     "z": -5.5
+    },
+    {
+     "p": "tree",
+     "x": 4.8,
+     "z": -6.0
+    },
+    {
+     "p": "bush",
+     "x": -2.2,
+     "z": -0.9
+    },
+    {
+     "p": "bush",
+     "x": 2.4,
+     "z": -1.0
+    }
+   ]
+  },
+  "flood": {
+   "kind": "woods",
+   "time": "storm",
+   "ground": "#5f6b4c",
+   "props": [
+    {
+     "p": "river",
+     "x": 0,
+     "z": -3.6,
+     "len": 7.5,
+     "flood": true
+    },
+    {
+     "p": "steelbridge",
+     "x": 0,
+     "z": -1.6,
+     "id": "sb",
+     "rust": 1,
+     "broken": true,
+     "frame": 1.15,
+     "frameAt": [
+      0.25,
+      0.75,
+      -1.6
+     ]
+    },
+    {
+     "p": "tree",
+     "x": -3.2,
+     "z": -2.6,
+     "color": "#4f8a5a",
+     "color2": "#3f7a55"
+    },
+    {
+     "p": "tree",
+     "x": 3.4,
+     "z": -3.0,
+     "color": "#4f8a5a",
+     "color2": "#3f7a55"
+    },
+    {
+     "p": "tree",
+     "x": -4.6,
+     "z": -5.5
+    },
+    {
+     "p": "tree",
+     "x": 4.8,
+     "z": -6.0
+    },
+    {
+     "p": "bush",
+     "x": -2.2,
+     "z": -0.9
+    },
+    {
+     "p": "bush",
+     "x": 2.4,
+     "z": -1.0
+    }
+   ],
+   "rain": true
+  },
+  "rootstorm": {
+   "kind": "woods",
+   "time": "storm",
+   "ground": "#5f6b4c",
+   "props": [
+    {
+     "p": "river",
+     "x": 0,
+     "z": -3.6,
+     "len": 7.5,
+     "flood": true
+    },
+    {
+     "p": "rootbridge",
+     "x": 0,
+     "z": -1.6,
+     "grow": 1,
+     "id": "rb",
+     "frame": 1.15,
+     "frameAt": [
+      0.25,
+      0.75,
+      -1.6
+     ]
+    },
+    {
+     "p": "steelbridge",
+     "x": 0.3,
+     "z": -5.2,
+     "rust": 1,
+     "broken": true,
+     "s": 0.8
+    },
+    {
+     "p": "tree",
+     "x": -3.2,
+     "z": -2.6,
+     "color": "#4f8a5a",
+     "color2": "#3f7a55"
+    },
+    {
+     "p": "tree",
+     "x": 3.4,
+     "z": -3.0,
+     "color": "#4f8a5a",
+     "color2": "#3f7a55"
+    },
+    {
+     "p": "tree",
+     "x": -4.6,
+     "z": -5.5
+    },
+    {
+     "p": "tree",
+     "x": 4.8,
+     "z": -6.0
+    },
+    {
+     "p": "bush",
+     "x": -2.2,
+     "z": -0.9
+    },
+    {
+     "p": "bush",
+     "x": 2.4,
+     "z": -1.0
+    }
+   ],
+   "rain": true
+  },
+  "end": {
+   "kind": "woods",
+   "time": "dusk",
+   "ground": "#5f6b4c",
+   "props": [
+    {
+     "p": "river",
+     "x": 0,
+     "z": -3.6,
+     "len": 7.5
+    },
+    {
+     "p": "rootbridge",
+     "x": 0,
+     "z": -1.6,
+     "grow": 1,
+     "id": "rb",
+     "frame": 1.15,
+     "frameAt": [
+      0.25,
+      0.75,
+      -1.6
+     ]
+    },
+    {
+     "p": "steelbridge",
+     "x": 0.3,
+     "z": -5.2,
+     "rust": 1,
+     "broken": true,
+     "s": 0.8,
+     "id": "old"
+    },
+    {
+     "p": "tree",
+     "x": -3.2,
+     "z": -2.6,
+     "color": "#4f8a5a",
+     "color2": "#3f7a55"
+    },
+    {
+     "p": "tree",
+     "x": 3.4,
+     "z": -3.0,
+     "color": "#4f8a5a",
+     "color2": "#3f7a55"
+    },
+    {
+     "p": "tree",
+     "x": -4.6,
+     "z": -5.5
+    },
+    {
+     "p": "tree",
+     "x": 4.8,
+     "z": -6.0
+    },
+    {
+     "p": "bush",
+     "x": -2.2,
+     "z": -0.9
+    },
+    {
+     "p": "bush",
+     "x": 2.4,
+     "z": -1.0
+    }
+   ]
+  }
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "delivery": "hook",
+   "spoken": "यार, मेघालय में लोग bridge बनाते नहीं... उगाते हैं.",
+   "place": "young",
+   "who": [
+    "dadi"
+   ],
+   "stand": {
+    "dadi": {
+     "x": -1.0,
+     "z": 0.3,
+     "face": 0.6
+    }
+   },
+   "mood": [
+    "smile",
+    "grin"
+   ],
+   "pose": [
+    "rest",
+    "point"
+   ],
+   "energy": 2,
+   "insert": [
+    "rb"
+   ],
+   "music": "comic",
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": 0.1
+    },
+    {
+     "name": "sparkle",
+     "at": 2.2
+    }
+   ],
+   "shots": {
+    "1": {
+     "cam": {
+      "preset": "wide",
+      "focus": [
+       -0.4,
+       0.9,
+       -0.7
+      ],
+      "move": "push"
+     }
+    }
+   }
+  },
+  {
+   "id": "setup",
+   "delivery": "story",
+   "spoken": "पेड़ की जड़ें पकड़ो, नदी के ऊपर खींचो... और फिर wait करो. पंद्रह साल.",
+   "place": "young",
+   "who": [
+    "dadi"
+   ],
+   "mood": [
+    "calm",
+    "smile"
+   ],
+   "pose": [
+    "reach",
+    "hold"
+   ],
+   "energy": 2,
+   "style": "wide",
+   "target": 1.5,
+   "nums": {
+    "dadi": "15"
+   }
+  },
+  {
+   "id": "bamboo",
+   "delivery": "setup",
+   "spoken": "जड़ों को रास्ता दिखाने के लिए, बस बाँस का एक पतला सा ढाँचा.",
+   "place": "young",
+   "who": [
+    "dadi"
+   ],
+   "mood": "think",
+   "pose": "hold",
+   "energy": 1,
+   "insert": [
+    "rb"
+   ],
+   "nums": {
+    "dadi": null
+   },
+   "sfx": [
+    {
+     "name": "click",
+     "at": 1.4
+    }
+   ]
+  },
+  {
+   "id": "laugh",
+   "delivery": "rush",
+   "spoken": "ये देखकर, शहर से आया एक contractor ज़ोर से हँस पड़ा.",
+   "place": "young",
+   "who": [
+    "dadi",
+    "contractor"
+   ],
+   "stand": {
+    "dadi": {
+     "x": -1.0,
+     "z": 0.3,
+     "face": 0.6
+    },
+    "contractor": {
+     "x": 0.45,
+     "z": 0.55,
+     "face": -0.35
+    }
+   },
+   "mood": {
+    "contractor": "laugh",
+    "dadi": "calm"
+   },
+   "pose": {
+    "contractor": "hips",
+    "dadi": "rest"
+   },
+   "energy": 3,
+   "style": "comic",
+   "whip": true,
+   "sfx": [
+    {
+     "name": "clap",
+     "at": 1.8
+    }
+   ]
+  },
+  {
+   "id": "jab1",
+   "delivery": "confess",
+   "voice": "M5",
+   "speed": 1.02,
+   "spoken": "पंद्रह साल? Boss, मैं steel का bridge पंद्रह दिन में बना दूँ!",
+   "place": "young",
+   "who": [
+    "contractor"
+   ],
+   "speaker": "contractor",
+   "mood": [
+    "smug",
+    "laugh"
+   ],
+   "pose": [
+    "shrug",
+    "point"
+   ],
+   "energy": 2,
+   "cam": [
+    "close",
+    "extreme"
+   ]
+  },
+  {
+   "id": "calm",
+   "delivery": "hold",
+   "spoken": "दादी ने कुछ नहीं कहा. बस, एक जड़ और बाँध दी.",
+   "place": "young",
+   "who": [
+    "dadi"
+   ],
+   "mood": [
+    "deadpan",
+    "calm"
+   ],
+   "pose": [
+    "rest",
+    "hold"
+   ],
+   "energy": 1,
+   "style": "calm",
+   "target": 1.7,
+   "music": "wonder"
+  },
+  {
+   "id": "built",
+   "delivery": "story",
+   "spoken": "और contractor ने सच में बना भी दिया. चमचमाता steel का bridge.",
+   "place": "steel",
+   "who": [
+    "contractor"
+   ],
+   "stand": {
+    "contractor": {
+     "x": 1.0,
+     "z": 0.3,
+     "face": -0.6
+    }
+   },
+   "mood": [
+    "grin",
+    "smug"
+   ],
+   "pose": [
+    "cheer",
+    "hips"
+   ],
+   "energy": 2,
+   "insert": [
+    "sb"
+   ],
+   "music": "comic",
+   "sfx": [
+    {
+     "name": "ding",
+     "at": 2.6
+    },
+    {
+     "name": "sparkle",
+     "at": 3.0
+    }
+   ]
+  },
+  {
+   "id": "jab2",
+   "delivery": "build",
+   "voice": "M5",
+   "speed": 1.05,
+   "spoken": "दादी, आपका bridge... मेरे पोते की शादी तक तो बन जाएगा ना?",
+   "place": "steel",
+   "who": [
+    "contractor"
+   ],
+   "speaker": "contractor",
+   "mood": [
+    "laugh",
+    "smug"
+   ],
+   "pose": [
+    "point",
+    "hips"
+   ],
+   "energy": 3,
+   "style": "comic",
+   "sfx": [
+    {
+     "name": "clap",
+     "at": 2.8
+    }
+   ],
+   "stand": {
+    "contractor": {
+     "x": 1.0,
+     "z": 0.3,
+     "face": -0.6
+    }
+   }
+  },
+  {
+   "id": "years",
+   "delivery": "build",
+   "spoken": "पर दादी हर साल जड़ें बाँधती रही. एक साल, पाँच साल, दस साल.",
+   "place": "years",
+   "who": [
+    "dadi"
+   ],
+   "stand": {
+    "dadi": {
+     "x": -1.0,
+     "z": 0.3,
+     "face": 0.6
+    }
+   },
+   "mood": [
+    "calm",
+    "smile"
+   ],
+   "pose": [
+    "reach",
+    "hold",
+    "rest"
+   ],
+   "energy": 2,
+   "style": "wonder",
+   "target": 1.4,
+   "insert": [
+    "rb"
+   ],
+   "music": "wonder",
+   "sfx": [
+    {
+     "name": "tick",
+     "at": 2.2
+    },
+    {
+     "name": "tick",
+     "at": 3.0
+    },
+    {
+     "name": "tick",
+     "at": 3.8
+    }
+   ]
+  },
+  {
+   "id": "dekho",
+   "delivery": "story",
+   "spoken": "देखो, बारिश में तुम्हारी cycle की chain पे जंग लग जाती है ना?",
+   "place": "steel",
+   "who": [
+    "contractor"
+   ],
+   "mood": "think",
+   "pose": "chin",
+   "energy": 1,
+   "style": "calm",
+   "insert": [
+    "sb"
+   ],
+   "stand": {
+    "contractor": {
+     "x": 1.0,
+     "z": 0.3,
+     "face": -0.6
+    }
+   }
+  },
+  {
+   "id": "clue",
+   "delivery": "reveal",
+   "clue": true,
+   "spoken": "अब सोचो. ये दुनिया की सबसे ज़्यादा बारिश वाली जगहों में से एक है.",
+   "place": "steel",
+   "who": [],
+   "energy": 1,
+   "style": "wide",
+   "target": 1.7,
+   "light": "cold",
+   "sfx": [
+    "heartbeat"
+   ]
+  },
+  {
+   "id": "storm",
+   "delivery": "reveal",
+   "spoken": "फिर आया monsoon. पानी, पानी... और बस पानी.",
+   "place": "flood",
+   "who": [],
+   "energy": 2,
+   "style": "wide",
+   "music": "storm",
+   "wind": true,
+   "sfx": [
+    {
+     "name": "rain",
+     "at": 0.0
+    },
+    {
+     "name": "rumble",
+     "at": 0.3
+    },
+    {
+     "name": "boom",
+     "at": 1.9,
+     "a": 0.14
+    }
+   ]
+  },
+  {
+   "id": "fail",
+   "delivery": "hit",
+   "spoken": "Steel पे जंग. Bolt ढीले. और bridge बीच से झुक गया.",
+   "place": "flood",
+   "who": [
+    "contractor"
+   ],
+   "stand": {
+    "contractor": {
+     "x": 1.0,
+     "z": 0.3,
+     "face": -0.6
+    }
+   },
+   "mood": "panic",
+   "pose": [
+    "fear",
+    "head"
+   ],
+   "energy": 3,
+   "style": "tense",
+   "insert": [
+    "sb"
+   ],
+   "sfx": [
+    {
+     "name": "creak",
+     "at": 0.5
+    },
+    {
+     "name": "creak",
+     "at": 1.6
+    },
+    {
+     "name": "thud",
+     "at": 2.6
+    }
+   ]
+  },
+  {
+   "id": "payoff",
+   "delivery": "whisper",
+   "spoken": "<breath> उस दिन नदी पार करने के लिए... वो contractor भी, दादी के bridge पे ही चला.",
+   "place": "rootstorm",
+   "who": [
+    "contractor"
+   ],
+   "stand": {
+    "contractor": {
+     "x": 0.1,
+     "z": -1.45,
+     "face": "cam"
+    }
+   },
+   "acts": {
+    "contractor": {
+     "y": 0.62,
+     "sweat": 1
+    }
+   },
+   "mood": [
+    "sad",
+    "surprise"
+   ],
+   "pose": [
+    "fear",
+    "rest"
+   ],
+   "energy": 1,
+   "style": "intimate",
+   "music": "dark",
+   "sfx": [
+    {
+     "name": "step",
+     "at": 2.5
+    },
+    {
+     "name": "step",
+     "at": 3.0
+    }
+   ],
+   "cam": [
+    "wide",
+    "medium",
+    "close",
+    "low"
+   ]
+  },
+  {
+   "id": "alive",
+   "delivery": "hit",
+   "spoken": "क्योंकि ये bridge... ज़िंदा है.",
+   "place": "end",
+   "who": [
+    "dadi"
+   ],
+   "stand": {
+    "dadi": {
+     "x": -0.9,
+     "z": 0.35,
+     "face": 0.5
+    }
+   },
+   "mood": "smile",
+   "pose": "rest",
+   "energy": 1,
+   "style": "calm",
+   "insert": [
+    "rb"
+   ],
+   "music": "none",
+   "pause": 0.5
+  },
+  {
+   "id": "end",
+   "delivery": "final",
+   "spoken": "जितने ज़्यादा लोग इस पर चलते हैं... ये उतना ही strong होता जाता है.",
+   "place": "end",
+   "who": [
+    "dadi"
+   ],
+   "stand": {
+    "dadi": {
+     "x": -0.9,
+     "z": 0.35,
+     "face": 0.5
+    }
+   },
+   "mood": [
+    "calm",
+    "smile"
+   ],
+   "pose": [
+    "rest",
+    "point"
+   ],
+   "energy": 1,
+   "style": "reveal",
+   "reveal": true,
+   "insert": [
+    "rb"
+   ],
+   "music": "triumph",
+   "pause": 1.9,
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": 0.3
+    },
+    {
+     "name": "boom",
+     "at": 3.2,
+     "a": 0.12
+    },
+    {
+     "name": "chime",
+     "at": 4.6
+    }
+   ]
+  }
+ ]
+}

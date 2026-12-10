@@ -65,6 +65,32 @@ export const PROPS = {
   stairs(g, o) { const n = o.n || 6; for (let i = 0; i < n; i++) bx(g, o.w || 1.4, 0.2, 0.34, o.color || '#a86d4c', 0, 0.1 + i * 0.2, -i * 0.34); },
   bench(g, o) { rb(g, 1.5, 0.08, 0.45, 0.02, o.color || '#8a5638', 0, 0.5, 0); rb(g, 1.5, 0.35, 0.06, 0.02, o.color || '#8a5638', 0, 0.82, -0.2); for (const s of [-1, 1]) bx(g, 0.07, 0.5, 0.4, '#3a3a48', s * 0.65, 0.25, 0); },
   streetlamp(g, o, S) { cy(g, 0.045, 0.06, 2.9, '#1e2038', 0, 1.45, 0); bl(g, 0.15, glow('#ffe3a0', 1.7), 0, 2.98, 0); halo(g, 0, 2.98, 0.1, 1.7, '#ffc66e', 0.42); S.light('#ffc87a', o.power || 5, o.x || 0, 2.8, (o.z || 0) + 0.4, S.scene, 5.5); },
+  // river along z (flows toward camera); bridges span it along x. o.w width, o.len length, o.flood raises and browns the water
+  river(g, o) { const w = o.w || 2.4, L = o.len || 12, c = o.flood ? '#7a6a5a' : (o.color || '#3f86b8');
+    const t = tex(256, 1024, (q, W, H) => { q.fillStyle = c; q.fillRect(0, 0, W, H); const r = rng(9); for (let i = 0; i < 70; i++) { q.strokeStyle = `rgba(255,255,255,${0.12 + r() * 0.25})`; q.lineWidth = 3 + r() * 5; const x = r() * W, y = r() * H; q.beginPath(); q.moveTo(x, y); q.quadraticCurveTo(x + 14, y + 20, x, y + 40 + r() * 50); q.stroke(); } }, [1, 3]);
+    const m = plane(g, w, L, flat(t), 0, o.flood ? 0.12 : 0.03, -L / 2 + 3, { rx: -Math.PI / 2 }); m.receiveShadow = true;
+    for (const s of [-1, 1]) for (let i = 0; i < 9; i++) bl(g, 0.12 + (i % 3) * 0.06, i % 2 ? '#7d7284' : '#968aa0', s * (w / 2 + 0.05), 0.03, 2.6 - i * 1.3, [1.4, 0.55, 1.1]); },
+  // living root bridge: two rubber-fig trees, roots woven across. o.grow 0..1 (sapling roots -> thick fused deck), o.scaffold bamboo guide
+  rootbridge(g, o) { const k = o.grow == null ? 1 : o.grow, span = o.span || 3.2, h = 0.55, root = o.color || '#6b4a3c', dark = '#4e3530', leaf = o.color2 || '#4f8a5a';
+    for (const s of [-1, 1]) { const x = s * (span / 2 + 0.35); cy(g, 0.22, 0.34, 2.6, root, x, 1.3, -0.15); const top = group(g, x, 2.7, -0.15);
+      for (let i = 0; i < 9; i++) bl(top, 0.38 + (i % 3) * 0.1, i % 2 ? leaf : '#3f7a55', Math.cos(i * 2.3) * 0.5, (i % 4) * 0.18, Math.sin(i * 2.3) * 0.35);
+      for (let j = 0; j < 5; j++) tube(g, [[x + s * 0.1, 2.2, -0.15 + (j - 2) * 0.12], [x - s * 0.05, 1.4, -0.1 + (j - 2) * 0.14], [x - s * 0.2, 0.2, (j - 2) * 0.16]], 0.03, T(dark)); }
+    const n = Math.max(2, Math.round(3 + k * 9)), r = 0.018 + k * 0.035, rnd = rng(17);
+    for (let i = 0; i < n; i++) { const z = (i / (n - 1) - 0.5) * 0.7, reach = i < n * Math.max(0.25, k) ? 1 : 0.35 + k * 0.4, x0 = -span / 2 - 0.3, x1 = x0 + (span + 0.6) * reach;
+      tube(g, [[x0, h + 0.1, z], [x0 + (x1 - x0) * 0.33, h - 0.12 - rnd() * 0.05, z + (rnd() - 0.5) * 0.08], [x0 + (x1 - x0) * 0.66, h - 0.12 - rnd() * 0.05, z + (rnd() - 0.5) * 0.08], [x1, h + (reach === 1 ? 0.1 : -0.05), z]], r * (0.7 + rnd() * 0.6), T(i % 3 ? root : dark), 36); }
+    if (k > 0.5) for (const z of [-0.45, 0.45]) { tube(g, [[-span / 2 - 0.3, 1.25, z], [0, 0.95, z], [span / 2 + 0.3, 1.25, z]], 0.022 + k * 0.02, T(root), 36);
+      for (let i = 1; i < 8; i++) { const x = -span / 2 + i * span / 8; tube(g, [[x, h, z * 0.8], [x + 0.05, 0.98 - Math.abs(x) * 0.05, z]], 0.012, T(dark), 8); } }
+    if (k > 0.35) { const st = rng(5); for (let i = 0; i < 14; i++) bl(g, 0.07 + st() * 0.05, '#8d8496', -span / 2 + 0.2 + i * (span - 0.4) / 13, h + 0.02, (st() - 0.5) * 0.35, [1.3, 0.45, 1]); }
+    if (o.scaffold) for (const z of [-0.3, 0.3]) outline(cyl(g, 0.03, 0.03, span + 0.4, T('#d9b25a'), 0, h - 0.05, z), 0.01).rotation.z = Math.PI / 2;
+    if (o.moss !== false && k > 0.6) for (let i = 0; i < 10; i++) bl(g, 0.06, '#7fae5a', -span / 2 + i * span / 9, h + 0.06, (i % 2 ? 0.2 : -0.22), [1.6, 0.5, 1]); },
+  // shiny steel truss bridge; o.rust 0..1 turns it orange-brown, o.sag drops the middle, o.broken snaps the deck
+  steelbridge(g, o) { const span = o.span || 3.2, k = o.rust || 0, h = 0.6, steel = k > 0.5 ? '#9a6a58' : k > 0.15 ? '#9a8a86' : (o.color || '#b9c6d8'), deck = k > 0.5 ? '#5b5560' : '#8c96a8', sag = o.sag || (o.broken ? 0.35 : 0);
+    const half = (sx) => { const pg = group(g, sx * span / 4, h, 0); pg.rotation.z = -sx * sag * 0.25; bx(pg, span / 2 + 0.02, 0.08, 0.9, deck, 0, -sag * 0.2, 0);
+      for (const z of [-0.45, 0.45]) { bx(pg, span / 2, 0.06, 0.06, steel, 0, 0.75 - sag * 0.2, z); for (let i = 0; i <= 4; i++) { const x = -span / 4 + i * span / 16; bx(pg, 0.05, 0.75, 0.05, steel, x, 0.38 - sag * 0.2, z); }
+        for (let i = 0; i < 4; i++) { const x = -span / 4 + (i + 0.5) * span / 16, m = bx(pg, 0.04, 0.85, 0.04, steel, x, 0.38 - sag * 0.2, z); m.rotation.z = i % 2 ? 0.6 : -0.6; } }
+      if (k > 0.3) { const r = rng(3 + sx); for (let i = 0; i < 14; i++) bl(pg, 0.03 + r() * 0.04, '#c0602a', (r() - 0.5) * span / 2, 0.1 + r() * 0.6, r() > 0.5 ? 0.47 : -0.47, [1, 1.4, 0.4]); } };
+    half(-1); half(1); for (const sx of [-1, 1]) { bx(g, 0.35, h, 1.0, '#8d8496', sx * (span / 2 + 0.1), h / 2, 0); }
+    if (o.sign) { const sg = plane(g, 0.9, 0.3, sign(0.9, 0.3, label(o.sign, '#f6f2e6', INK, '#2f6fd0')), -span / 2 - 0.1, 1.55, 0.5); } },
   tree(g, o) { cy(g, 0.08, 0.13, 1.4, '#4a3040', 0, 0.7, 0); const top = group(g, 0, 1.4, 0); for (let i = 0; i < 8; i++) { const m = bl(top, 0.3 + (i % 3) * 0.08, i % 2 ? (o.color || '#2f6a62') : (o.color2 || '#275650'), Math.cos(i * 2.4) * 0.34, 0.2 + (i % 4) * 0.2, Math.sin(i * 2.4) * 0.3); } },
   bush(g, o) { for (let i = 0; i < 4; i++) bl(g, 0.22, i % 2 ? (o.color || '#3f9a55') : (o.color2 || '#2f7d4f'), (i - 1.5) * 0.25, 0.2 + (i % 2) * 0.05, 0); },
   house(g, o) { const h = o.h || 3, w = o.w || 1.85, c = T(o.color || '#8a4a62'); box(g, w, h, 0.6, c, 0, h / 2, 0, { line: 0.018 }); const roof = mesh(new THREE.ConeGeometry(w * 0.73, 0.75, 4), T(o.color2 || '#2e2348'), g, 0, h + 0.37, 0); roof.rotation.y = Math.PI / 4; roof.scale.z = 0.4; outline(roof, 0.02); const r = rng(o.seed || 4); for (let yy = 0.95; yy < h - 0.3; yy += 0.95) for (const q of [-0.45, 0.45]) { const lit = r() > 0.4; bx(g, 0.5, 0.6, 0.04, '#f0dcae', q, yy + 0.2, 0.32); plane(g, 0.4, 0.5, glow(lit ? '#ffc66e' : '#232a55', lit ? 1.05 : 1), q, yy + 0.2, 0.345); } },

@@ -1,0 +1,29 @@
+01 hook         hook     speed 1.10 pause 0.16 voice M1 steps 12  2.69s
+   voice read: यार, मेघालय में लोग ब्रिज बनाते नहीं... उगाते हैं.
+02 setup        story    speed 1.05 pause 0.24 voice M1 steps 12  4.42s
+   voice read: पेड़ की जड़ें पकड़ो, नदी के ऊपर खींचो... और फिर वेट करो. पंद्रह साल.
+03 bamboo       setup    speed 1.00 pause 0.36 voice M1 steps 12  3.62s
+04 laugh        rush     speed 1.15 pause 0.18 voice M1 steps 12  2.92s
+   voice read: ये देखकर, शहर से आया एक कॉन्ट्रैक्टर ज़ोर से हँस पड़ा.
+05 jab1         confess  speed 1.02 pause 0.50 voice M5 steps 12  3.69s
+   voice read: पंद्रह साल? बॉस, मैं स्टील का ब्रिज पंद्रह दिन में बना दूँ!
+06 calm         hold     speed 0.98 pause 0.55 voice M1 steps 12  3.06s
+07 built        story    speed 1.05 pause 0.24 voice M1 steps 12  3.88s
+   voice read: और कॉन्ट्रैक्टर ने सच में बना भी दिया. चमचमाता स्टील का ब्रिज.
+08 jab2         build    speed 1.05 pause 0.24 voice M5 steps 12  4.16s
+   voice read: दादी, आपका ब्रिज... मेरे पोते की शादी तक तो बन जाएगा ना?
+09 years        build    speed 1.04 pause 0.24 voice M1 steps 12  3.98s
+10 dekho        story    speed 1.05 pause 0.24 voice M1 steps 12  3.61s
+   voice read: देखो, बारिश में तुम्हारी साइकिल की चेन पे जंग लग जाती है ना?
+11 clue         reveal   speed 0.97 pause 0.40 voice M1 steps 12  4.59s
+12 storm        reveal   speed 0.97 pause 0.40 voice M1 steps 12  3.33s
+   voice read: फिर आया मॉनसून. पानी, पानी... और बस पानी.
+13 fail         hit      speed 0.95 pause 0.55 voice M1 steps 12  3.95s
+   voice read: स्टील पे जंग. बोल्ट ढीले. और ब्रिज बीच से झुक गया.
+14 payoff       whisper  speed 0.95 pause 0.45 voice M1 steps 12  5.91s
+   voice read: <breath> उस दिन नदी पार करने के लिए... वो कॉन्ट्रैक्टर भी, दादी के ब्रिज पे ही चला.
+15 alive        hit      speed 0.95 pause 0.50 voice M1 steps 12  2.01s
+   voice read: क्योंकि ये ब्रिज... ज़िंदा है.
+16 end          final    speed 0.95 pause 1.90 voice M1 steps 12  4.99s
+   voice read: जितने ज़्यादा लोग इस पर चलते हैं... ये उतना ही स्ट्रॉन्ग होता जाता है.
+total 67.95s, speed std 0.058
